@@ -105,6 +105,24 @@ in {
       type = types.bool;
       default = false;
     };
+
+    uid = mkOption {
+      description = "Custom uid in the sandbox.";
+      type = types.nullOr types.int;
+      default = null;
+    };
+
+    gid = mkOption {
+      description = "Custom gid in the sandbox.";
+      type = types.nullOr types.int;
+      default = null;
+    };
+
+    hostname = mkOption {
+      description = "Custom hostname in the sandbox.";
+      type = types.nullOr types.str;
+      default = null;
+    };
   };
 
   config = {

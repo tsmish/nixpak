@@ -71,6 +71,10 @@ let
     (optionals config.bubblewrap.apivfs.dev ["--dev" "/dev"])
     (optionals config.bubblewrap.apivfs.proc ["--proc" "/proc"])
 
+    (optionals (config.bubblewrap.uid != null) ["--uid" (toString config.bubblewrap.uid)])
+    (optionals (config.bubblewrap.gid != null) ["--gid" (toString config.bubblewrap.gid)])
+    (optionals (config.bubblewrap.hostname != null) ["--hostname" config.bubblewrap.hostname])
+
     (optionals config.bubblewrap.newSession "--new-session")
     (optionals config.bubblewrap.dieWithParent "--die-with-parent")
 
